@@ -1,18 +1,31 @@
 {
   "name": "google-charts-local",
-  "version": "1.0.0",
-  "description": "Local Google Charts HTML generator for Copilot CLI",
+  "version": "2.0.0",
+  "description": "Google Charts HTML generator — CLI tool and MCP server",
   "type": "module",
   "bin": {
-    "google-charts": "./bin/google-charts.mjs"
+    "google-charts": "./bin/google-charts.mjs",
+    "google-charts-mcp": "./mcp/server.mjs"
   },
   "scripts": {
     "test": "node --test",
-    "smoke": "node --test test/smoke.test.mjs"
+    "smoke": "node --test test/smoke.test.mjs",
+    "mcp": "node mcp/server.mjs"
   },
-  "keywords": ["google-charts", "chart", "visualization", "html-generator"],
+  "keywords": [
+    "google-charts",
+    "chart",
+    "visualization",
+    "html-generator",
+    "mcp",
+    "model-context-protocol"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.3.6"
   }
 }

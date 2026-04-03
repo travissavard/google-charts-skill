@@ -15,6 +15,35 @@ A high-capability [Google Charts](https://developers.google.com/chart) integrati
 - **Zero runtime dependencies** — pure Node.js ESM, no npm install needed
 - **Standalone HTML output** — portable files that open in any browser
 
+## 🔌 MCP Server
+
+The tool also runs as a **Model Context Protocol (MCP) server**, making it usable by any MCP-compatible AI agent (Claude Desktop, Copilot, Cursor, etc.):
+
+```bash
+# Start the MCP server
+node tools/google-charts-local/mcp/server.mjs
+```
+
+Add to your MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "google-charts": {
+      "command": "node",
+      "args": ["tools/google-charts-local/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+**MCP Tools exposed:**
+- `generate_chart` — Generate HTML from CSV, JSON, or full spec
+- `list_chart_types` — List all 23+ supported chart types
+- `recommend_chart` — Get chart recommendations for your data description
+- `get_chart_spec_schema` — Get the spec JSON schema
+- `get_example_spec` — Get example spec files as templates
+
 ## 📦 Installation
 
 ### Quick Install (copy into your project)
@@ -140,8 +169,10 @@ tools/
     package.json
     README.md
     bin/google-charts.mjs          # CLI entry point
+    mcp/server.mjs                 # MCP server (stdio transport)
     lib/                           # Generator library modules
     test/smoke.test.mjs            # Smoke tests
+    test/mcp.test.mjs              # MCP server tests
 ```
 
 ## 🧪 Running Tests
@@ -153,9 +184,10 @@ npm test
 
 ## ⚠️ Requirements
 
-- **Node.js 18+** for the local generator
+- **Node.js 18+** for the local generator and MCP server
+- **`npm install`** in `tools/google-charts-local/` to install MCP SDK dependencies
 - **Internet connection** at chart render time (Google Charts loads from Google's CDN)
-- **GitHub Copilot CLI** with skills support
+- **GitHub Copilot CLI** with skills support (for skill mode), or any MCP client (for MCP mode)
 
 ## 📄 License
 

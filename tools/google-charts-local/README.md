@@ -11,7 +11,7 @@ A local CLI tool for generating standalone Google Charts HTML pages from CSV, JS
 ## Requirements
 
 - Node.js 18+
-- No runtime dependencies
+- `@modelcontextprotocol/sdk` and `zod` (installed automatically via `npm install`)
 
 ## Supported Modes
 
@@ -37,6 +37,47 @@ Pipe a JSON spec via stdin:
 
 ```bash
 cat spec.json | node bin/google-charts.mjs --stdin --out chart.html
+```
+
+### 4. MCP Server Mode
+
+Run as a Model Context Protocol (MCP) server for AI agent integration:
+
+```bash
+node mcp/server.mjs
+```
+
+Or via npm:
+
+```bash
+npm run mcp
+```
+
+The MCP server exposes 5 tools over stdio:
+
+| Tool | Description |
+|------|-------------|
+| `generate_chart` | Generate HTML from CSV, JSON, or inline spec |
+| `list_chart_types` | List all 23+ chart types with packages |
+| `recommend_chart` | Get chart type recommendations for your data |
+| `get_chart_spec_schema` | Get the JSON schema for spec files |
+| `get_example_spec` | Get example spec files as starting points |
+
+Plus 4 MCP resources providing reference docs, catalog, and schema.
+
+#### MCP Configuration
+
+Add to your MCP client config (e.g., Claude Desktop, Copilot, etc.):
+
+```json
+{
+  "mcpServers": {
+    "google-charts": {
+      "command": "node",
+      "args": ["/path/to/tools/google-charts-local/mcp/server.mjs"]
+    }
+  }
+}
 ```
 
 ## Examples
@@ -130,4 +171,10 @@ Or just the smoke tests:
 
 ```bash
 npm run smoke
+```
+
+Or just the MCP server tests:
+
+```bash
+node --test test/mcp.test.mjs
 ```
