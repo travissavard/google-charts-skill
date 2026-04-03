@@ -21,7 +21,7 @@ A high-capability [Google Charts](https://developers.google.com/chart) integrati
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/google-charts-skill.git /tmp/google-charts-skill
+git clone https://github.com/travissavard/google-charts-skill.git /tmp/google-charts-skill
 
 # Copy skill files into your project
 cp -r /tmp/google-charts-skill/.github/skills/google-charts .github/skills/google-charts
@@ -37,7 +37,7 @@ rm -rf /tmp/google-charts-skill
 ### Install Script
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/google-charts-skill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/travissavard/google-charts-skill/main/install.sh | bash
 ```
 
 ### Manual Install

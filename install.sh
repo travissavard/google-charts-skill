@@ -2,7 +2,7 @@
 # install.sh — Install the Google Charts skill into a Copilot CLI project.
 set -euo pipefail
 
-REPO_URL="https://github.com/YOUR_USERNAME/google-charts-skill"
+REPO_URL="https://github.com/travissavard/google-charts-skill"
 BRANCH="main"
 
 echo "🎨 Installing Google Charts skill for Copilot CLI..."
