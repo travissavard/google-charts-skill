@@ -1,0 +1,13 @@
+{
+  "title": "Monthly Sales",
+  "chartType": "ColumnChart",
+  "data": {
+    "csvPath": "sales.csv"
+  },
+  "options": {
+    "hAxis": { "title": "Month" },
+    "vAxis": { "title": "Amount ($)" },
+    "colors": ["#4285F4", "#EA4335", "#34A853"],
+    "legend": { "position": "top" }
+  }
+}

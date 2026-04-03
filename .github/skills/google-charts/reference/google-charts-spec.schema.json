@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Google Charts Spec",
+  "description": "Spec format for the local Google Charts generator. Supports single charts, dashboards, and advanced features.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Page and chart title"
+    },
+    "chartType": {
+      "type": "string",
+      "description": "Google Charts constructor name, e.g. ColumnChart, PieChart, GeoChart"
+    },
+    "constructor": {
+      "type": "string",
+      "description": "Alternative to chartType. Full or short constructor name."
+    },
+    "package": {
+      "type": "string",
+      "description": "Single Google Charts package to load, e.g. corechart, geochart"
+    },
+    "packages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Multiple packages to load"
+    },
+    "containerId": {
+      "type": "string",
+      "default": "chart_div",
+      "description": "DOM element ID for the chart container"
+    },
+    "width": {
+      "type": ["string", "number"],
+      "default": "100%",
+      "description": "Chart container width (CSS value or number in pixels)"
+    },
+    "height": {
+      "type": ["string", "number"],
+      "default": "500px",
+      "description": "Chart container height (CSS value or number in pixels)"
+    },
+    "data": {
+      "type": "object",
+      "description": "Data source configuration",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string", "enum": ["string", "number", "boolean", "date", "datetime", "timeofday"] },
+              "label": { "type": "string" },
+              "id": { "type": "string" },
+              "role": { "type": "string" },
+              "pattern": { "type": "string" }
+            },
+            "required": ["type", "label"]
+          },
+          "description": "Column definitions for DataTable"
+        },
+        "rows": {
+          "type": "array",
+          "items": { "type": "array" },
+          "description": "Row data as array of arrays"
+        },
+        "arrayToDataTable": {
+          "type": "array",
+          "items": { "type": "array" },
+          "description": "Full arrayToDataTable input including header row"
+        },
+        "csvPath": {
+          "type": "string",
+          "description": "Path to a CSV file (resolved relative to spec file)"
+        },
+        "jsonPath": {
+          "type": "string",
+          "description": "Path to a JSON data file (resolved relative to spec file)"
+        },
+        "dataSourceUrl": {
+          "type": "string",
+          "description": "URL for Google Sheets or other data source query"
+        },
+        "query": {
+          "type": "string",
+          "description": "Google Visualization query string for dataSourceUrl"
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "description": "Google Charts options object. All valid Google Charts options are passed through.",
+      "additionalProperties": true
+    },
+    "view": {
+      "type": "object",
+      "description": "DataView configuration",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "description": "Column indices or calculated column objects"
+        },
+        "rows": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "description": "Row indices to include"
+        }
+      }
+    },
+    "formatters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "description": "Formatter constructor, e.g. NumberFormat, DateFormat" },
+          "column": { "type": "integer", "description": "Column index to format" },
+          "options": { "type": "object", "additionalProperties": true }
+        },
+        "required": ["type", "column"]
+      },
+      "description": "Formatters to apply to data columns"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": { "type": "string", "description": "Event name, e.g. select, ready, error" },
+          "handler": { "type": "string", "description": "JavaScript code to execute on event" }
+        },
+        "required": ["event", "handler"]
+      },
+      "description": "Chart event listeners"
+    },
+    "dashboard": {
+      "type": "object",
+      "description": "Dashboard mode configuration",
+      "properties": {
+        "containerId": {
+          "type": "string",
+          "default": "dashboard_div",
+          "description": "Dashboard container element ID"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "controlType": { "type": "string" },
+              "containerId": { "type": "string" },
+              "options": { "type": "object", "additionalProperties": true },
+              "state": { "type": "object", "additionalProperties": true }
+            },
+            "required": ["controlType", "containerId"]
+          },
+          "description": "ControlWrapper configurations"
+        },
+        "chartWrapper": {
+          "type": "object",
+          "properties": {
+            "chartType": { "type": "string" },
+            "containerId": { "type": "string" },
+            "options": { "type": "object", "additionalProperties": true },
+            "view": { "type": "object" }
+          },
+          "required": ["chartType", "containerId"],
+          "description": "ChartWrapper configuration"
+        }
+      },
+      "required": ["controls", "chartWrapper"]
+    },
+    "mapsApiKey": {
+      "type": "string",
+      "description": "Google Maps API key for Map and GeoChart marker mode"
+    },
+    "output": {
+      "type": "string",
+      "description": "Output file path override"
+    },
+    "filename": {
+      "type": "string",
+      "description": "Alternative to output"
+    }
+  },
+  "additionalProperties": true
+}

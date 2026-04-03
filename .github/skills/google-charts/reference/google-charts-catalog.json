@@ -1,0 +1,141 @@
+{
+  "charts": {
+    "AnnotationChart": {
+      "package": "annotationchart",
+      "constructor": "google.visualization.AnnotationChart",
+      "note": "Interactive time-series chart with annotations. Requires date column."
+    },
+    "AreaChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.AreaChart",
+      "note": "Area chart. Supports isStacked option."
+    },
+    "BarChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.BarChart",
+      "note": "Horizontal bar chart."
+    },
+    "BubbleChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.BubbleChart",
+      "note": "Scatter with size encoding. Columns: ID, X, Y, Color, Size."
+    },
+    "Calendar": {
+      "package": "calendar",
+      "constructor": "google.visualization.Calendar",
+      "note": "Day-level calendar heatmap. First column must be date."
+    },
+    "CandlestickChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.CandlestickChart",
+      "note": "Financial OHLC candlestick. Columns: category, low, open, close, high."
+    },
+    "ColumnChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.ColumnChart",
+      "note": "Vertical bar chart. Most common for category-value data."
+    },
+    "ComboChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.ComboChart",
+      "note": "Mix line, bar, area, scatter, candlestick in one chart via seriesType option."
+    },
+    "Gantt": {
+      "package": "gantt",
+      "constructor": "google.visualization.Gantt",
+      "note": "Gantt chart for project schedules. SVG-based. Uses specific column format."
+    },
+    "Gauge": {
+      "package": "gauge",
+      "constructor": "google.visualization.Gauge",
+      "note": "Dashboard-style gauge dials."
+    },
+    "GeoChart": {
+      "package": "geochart",
+      "constructor": "google.visualization.GeoChart",
+      "note": "Geographic region map or marker map. May require mapsApiKey for markers."
+    },
+    "Histogram": {
+      "package": "corechart",
+      "constructor": "google.visualization.Histogram",
+      "note": "Distribution histogram. Automatically buckets data."
+    },
+    "LineChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.LineChart",
+      "note": "Standard line chart."
+    },
+    "Map": {
+      "package": "map",
+      "constructor": "google.visualization.Map",
+      "note": "Google Maps integration. Requires mapsApiKey."
+    },
+    "OrgChart": {
+      "package": "orgchart",
+      "constructor": "google.visualization.OrgChart",
+      "note": "Organizational hierarchy chart."
+    },
+    "PieChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.PieChart",
+      "note": "Pie chart. Supports is3D and pieHole options."
+    },
+    "Sankey": {
+      "package": "sankey",
+      "constructor": "google.visualization.Sankey",
+      "note": "Flow diagram. Columns: source, target, value."
+    },
+    "ScatterChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.ScatterChart",
+      "note": "X-Y scatter plot."
+    },
+    "SteppedAreaChart": {
+      "package": "corechart",
+      "constructor": "google.visualization.SteppedAreaChart",
+      "note": "Stepped area chart."
+    },
+    "Table": {
+      "package": "table",
+      "constructor": "google.visualization.Table",
+      "note": "Interactive sortable/pageable HTML table."
+    },
+    "Timeline": {
+      "package": "timeline",
+      "constructor": "google.visualization.Timeline",
+      "note": "Duration/range bars on a timeline. Requires specific column layout."
+    },
+    "TreeMap": {
+      "package": "treemap",
+      "constructor": "google.visualization.TreeMap",
+      "note": "Hierarchical treemap. Columns: ID, Parent, Value, Color."
+    },
+    "WordTree": {
+      "package": "wordtree",
+      "constructor": "google.visualization.WordTree",
+      "note": "Text visualization showing word relationships."
+    }
+  },
+  "controls": {
+    "CategoryFilter": {
+      "package": "controls",
+      "note": "Dropdown or multi-select category filter for dashboards."
+    },
+    "ChartRangeFilter": {
+      "package": "controls",
+      "note": "Range slider overlaid on a mini chart for filtering."
+    },
+    "DateRangeFilter": {
+      "package": "controls",
+      "note": "Date range picker filter."
+    },
+    "NumberRangeFilter": {
+      "package": "controls",
+      "note": "Numeric range slider filter."
+    },
+    "StringFilter": {
+      "package": "controls",
+      "note": "Text input filter for string matching."
+    }
+  }
+}

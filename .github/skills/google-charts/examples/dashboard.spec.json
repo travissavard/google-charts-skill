@@ -1,0 +1,50 @@
+{
+  "title": "Sales Dashboard",
+  "dashboard": {
+    "containerId": "dashboard_div",
+    "controls": [
+      {
+        "controlType": "CategoryFilter",
+        "containerId": "filter_div",
+        "options": {
+          "filterColumnLabel": "Month",
+          "ui": {
+            "allowTyping": false,
+            "allowMultiple": true,
+            "label": "Month"
+          }
+        }
+      }
+    ],
+    "chartWrapper": {
+      "chartType": "ColumnChart",
+      "containerId": "chart_div",
+      "options": {
+        "hAxis": { "title": "Month" },
+        "vAxis": { "title": "Amount ($)" },
+        "legend": { "position": "top" }
+      }
+    }
+  },
+  "data": {
+    "columns": [
+      { "type": "string", "label": "Month" },
+      { "type": "number", "label": "Sales" },
+      { "type": "number", "label": "Expenses" }
+    ],
+    "rows": [
+      ["Jan", 1000, 400],
+      ["Feb", 1170, 460],
+      ["Mar", 660, 1120],
+      ["Apr", 1030, 540],
+      ["May", 1200, 600],
+      ["Jun", 1380, 720],
+      ["Jul", 1500, 800],
+      ["Aug", 1320, 690],
+      ["Sep", 1100, 550],
+      ["Oct", 1250, 650],
+      ["Nov", 1450, 750],
+      ["Dec", 1600, 850]
+    ]
+  }
+}

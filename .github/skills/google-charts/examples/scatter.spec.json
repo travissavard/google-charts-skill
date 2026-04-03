@@ -1,0 +1,28 @@
+{
+  "title": "Age vs Weight",
+  "chartType": "ScatterChart",
+  "data": {
+    "columns": [
+      { "type": "number", "label": "Age" },
+      { "type": "number", "label": "Weight" }
+    ],
+    "rows": [
+      [8, 12],
+      [4, 5.5],
+      [11, 14],
+      [4, 5],
+      [3, 3.5],
+      [6.5, 7],
+      [14, 15.2],
+      [7, 9],
+      [10, 13],
+      [5, 6]
+    ]
+  },
+  "options": {
+    "hAxis": { "title": "Age" },
+    "vAxis": { "title": "Weight" },
+    "legend": "none",
+    "pointSize": 5
+  }
+}

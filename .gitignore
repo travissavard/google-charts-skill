@@ -1,0 +1,28 @@
+# Byte-compiled / optimized
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Generated chart output
+chart.html
+*.html
+!tools/google-charts-local/README.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Spec files in root (user-created, not part of the package)
+*.spec.json
+!.github/skills/google-charts/examples/*.spec.json
+
+# Session state
+.copilot/
